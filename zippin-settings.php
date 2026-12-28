@@ -349,28 +349,29 @@ function settings_page_content()
         return;
     }
 
+    // Todo guardado exige el nonce del formulario (CSRF, SEC-139): check_admin_referer corta con wp_die si falta o no es válido.
+    if (isset($_SERVER['REQUEST_METHOD']) && 'POST' === $_SERVER['REQUEST_METHOD']) {
+        check_admin_referer('zippin_settings_save', 'zippin_wpnonce');
+    }
+
     // Save country
     if (isset($_POST['zippin_domain'])) {
-        wp_verify_nonce($_REQUEST['zippin_wpnonce'], 'zippin_settings_save' );
         update_option('zippin_domain', sanitize_text_field($_POST['zippin_domain']));
     }
 
 
     // Save api_key
     if (isset($_POST['api_key'])) {
-        wp_verify_nonce($_REQUEST['zippin_wpnonce'], 'zippin_settings_save' );
         update_option('zippin_api_key', sanitize_text_field($_POST['api_key']));
     }
 
 	// Save api_secret
     if (isset($_POST['api_secret'])) {
-        wp_verify_nonce($_REQUEST['zippin_wpnonce'], 'zippin_settings_save' );
         update_option('zippin_api_secret', sanitize_text_field($_POST['api_secret']));
     }
 
     // Save account_id
     if (isset($_POST['account_id'])) {
-        wp_verify_nonce($_REQUEST['zippin_wpnonce'], 'zippin_settings_save' );
         if (get_option('zippin_account_id') != filter_var($_POST['account_id'],FILTER_SANITIZE_NUMBER_INT)) {
             delete_option('zippin_origin_id');
         }
@@ -390,80 +391,66 @@ function settings_page_content()
 
     // Save origin id
     if (isset($_POST['origin_id'])) {
-        wp_verify_nonce($_REQUEST['zippin_wpnonce'], 'zippin_settings_save' );
         update_option('zippin_origin_id', filter_var($_POST['origin_id'],FILTER_SANITIZE_NUMBER_INT));
     }
 
 	// Save packaging mode
     if (isset($_POST['packaging_mode'])) {
-        wp_verify_nonce($_REQUEST['zippin_wpnonce'], 'zippin_settings_save' );
         update_option('zippin_packaging_mode', sanitize_text_field($_POST['packaging_mode']));
     }
 
     // Save result options mix
     if (isset($_POST['options_mix'])) {
-        wp_verify_nonce($_REQUEST['zippin_wpnonce'], 'zippin_settings_save' );
         update_option('zippin_options_mix', sanitize_text_field($_POST['options_mix']));
     }
 
     if (isset($_POST['options_mix_count'])) {
-        wp_verify_nonce($_REQUEST['zippin_wpnonce'], 'zippin_settings_save' );
         update_option('zippin_options_mix_count', sanitize_text_field($_POST['options_mix_count']));
     }
 
 
 	// Save shipping status
     if (isset($_POST['shipping_status'])) {
-        wp_verify_nonce($_REQUEST['zippin_wpnonce'], 'zippin_settings_save' );
         update_option('zippin_shipping_status', sanitize_text_field($_POST['shipping_status']));
     }
 
     // Save shipping status
     if (isset($_POST['enable_free_shipping_creation'])) {
-        wp_verify_nonce($_REQUEST['zippin_wpnonce'], 'zippin_settings_save' );
         update_option('zippin_create_free_shipments', sanitize_text_field($_POST['enable_free_shipping_creation']));
     }
 
 
     // insurance_modifier
     if (isset($_POST['insurance_modifier'])) {
-        wp_verify_nonce($_REQUEST['zippin_wpnonce'], 'zippin_settings_save' );
         update_option('zippin_insurance_modifier', filter_var($_POST['insurance_modifier'],FILTER_SANITIZE_NUMBER_INT));
     }
 
     // aditional charge
     if (isset($_POST['additional_charge'])) {
-		wp_verify_nonce($_REQUEST['zippin_wpnonce'], 'zippin_settings_save' );
         update_option('zippin_additional_charge', filter_var($_POST['additional_charge'],FILTER_SANITIZE_NUMBER_INT));
     }
 
     if (isset($_POST['additional_charge_type'])) {
-        wp_verify_nonce($_REQUEST['zippin_wpnonce'], 'zippin_settings_save' );
         update_option('zippin_additional_charge_type', sanitize_text_field($_POST['additional_charge_type']));
     }
 
     if (isset($_POST['additional_charge_operation'])) {
-        wp_verify_nonce($_REQUEST['zippin_wpnonce'], 'zippin_settings_save' );
         update_option('zippin_additional_charge_operation', sanitize_text_field($_POST['additional_charge_operation']));
     }
 
     if (isset($_POST['free_shipping_threshold'])) {
-        wp_verify_nonce($_REQUEST['zippin_wpnonce'], 'zippin_settings_save' );
         update_option('zippin_free_shipping_threshold', filter_var($_POST['free_shipping_threshold'],FILTER_SANITIZE_NUMBER_FLOAT));
     }
 
     if (isset($_POST['zippin_avoid_add_states'])) {
-        wp_verify_nonce($_REQUEST['zippin_wpnonce'], 'zippin_settings_save' );
         update_option('zippin_avoid_add_states', $_POST['zippin_avoid_add_states'] == '1' ? 1 : 0);
     }
 
     if (isset($_POST['zippin_document_field'])) {
-        wp_verify_nonce($_REQUEST['zippin_wpnonce'], 'zippin_settings_save' );
         update_option('zippin_document_field', sanitize_text_field($_POST['zippin_document_field']));
     }
 
     if (isset($_POST['zippin_max_pickup_points'])) {
-        wp_verify_nonce($_REQUEST['zippin_wpnonce'], 'zippin_settings_save' );
         update_option('zippin_max_pickup_points', max(1, filter_var($_POST['zippin_max_pickup_points'], FILTER_SANITIZE_NUMBER_INT)));
     }
 

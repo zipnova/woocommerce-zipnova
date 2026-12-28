@@ -5,7 +5,7 @@ Tags: envios, zipnova, zippin, shipping, woocommerce
 Requires at least: 4.6
 Tested up to: 6.7.2
 Requires PHP: 7
-Stable tag: 2.6.0
+Stable tag: 2.6.1
 Language: Spanish
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -58,6 +58,9 @@ Podrás hacer envíos con transportes de Argentina, Chile y México.
 
 
 == Changelog ==
+
+= 2.6.1 (2026-12-28) =
+Security: the settings page now rejects any save without a valid nonce (CSRF)
 
 = 2.6.0 (2026-06-24) =
 Fixed reading of DNI/RUT fields with HPOS active
